@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at top left, #ffcc70, transparent 30%),
+    radial-gradient(circle at top right, #6a11cb, transparent 30%),
+    radial-gradient(circle at bottom left, #00d4ff, transparent 30%),
+    linear-gradient(135deg, #07111f, #121a3a, #240046);
+  overflow-x: hidden;
+}
+
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.invitation {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  padding: 45px 35px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+  animation: enter 1s ease;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.shine {
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: rotate(20deg);
+  animation: shineMove 5s infinite;
+}
+
+@keyframes shineMove {
+  0% { left: -80%; }
+  45%, 100% { left: 130%; }
+}
+
+.badge-custom {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #ffcc70, #ff4ecd, #00d4ff);
+  color: #111;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(52px, 9vw, 95px);
+  font-weight: 900;
+  margin-bottom: 15px;
+  text-shadow: 0 8px 25px rgba(0,0,0,.45);
+  position: relative;
+  z-index: 2;
+}
+
+.intro {
+  font-size: 21px;
+  max-width: 720px;
+  margin: 0 auto 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.graduate-card {
+  padding: 28px;
+  border-radius: 30px;
+  background: rgba(0,0,0,.32);
+  border: 1px solid rgba(255,255,255,.18);
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.graduate-card p {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.graduate-card h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  color: #ffdf6c;
+}
+
+.event-data {
+  position: relative;
+  z-index: 2;
+}
+
+.data-box {
+  height: 100%;
+  padding: 24px 15px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.22);
+  transition: .35s;
+}
+
+.data-box:hover {
+  transform: translateY(-8px) scale(1.03);
+  background: rgba(255,255,255,.25);
+}
+
+.data-box span {
+  font-size: 38px;
+}
+
+.data-box h3 {
+  font-size: 20px;
+  margin-top: 8px;
+  color: #ffdf6c;
+  font-weight: 800;
+}
+
+.data-box p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.joke-box {
+  max-width: 720px;
+  margin: 28px auto;
+  padding: 20px;
+  border-radius: 25px;
+  background: rgba(0,0,0,.38);
+  border-left: 6px solid #ffdf6c;
+  position: relative;
+  z-index: 2;
+}
+
+.joke-box p {
+  margin: 0;
+  font-size: 19px;
+  transition: .4s;
+}
+
+.countdown-section {
+  position: relative;
+  z-index: 2;
+}
+
+.countdown-section h3 {
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.timer div {
+  padding: 22px 10px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: inset 0 0 25px rgba(255,255,255,.07);
+}
+
+.timer strong {
+  display: block;
+  font-size: 42px;
+  color: #ffdf6c;
+}
+
+.timer span {
+  font-size: 14px;
+}
+
+.btn-map {
+  display: inline-block;
+  text-decoration: none;
+  color: #111;
+  padding: 15px 34px;
+  border-radius: 50px;
+  font-weight: 900;
+  background: linear-gradient(45deg, #ffdf6c, #00d4ff);
+  box-shadow: 0 12px 28px rgba(0,0,0,.4);
+  transition: .3s;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-map:hover {
+  transform: scale(1.08);
+  color: #111;
+}
+
+footer {
+  margin-top: 28px;
+  opacity: .95;
+  position: relative;
+  z-index: 2;
+}
+
+footer small {
+  color: #00ffae;
+  font-family: monospace;
+}
+
+.floating-code {
+  position: fixed;
+  font-family: monospace;
+  color: rgba(255,255,255,.13);
+  z-index: 0;
+  animation: floatCode 6s ease-in-out infinite;
+}
+
+.code1 {
+  top: 12%;
+  left: 6%;
+}
+
+.code2 {
+  bottom: 15%;
+  left: 8%;
+}
+
+.code3 {
+  top: 18%;
+  right: 7%;
+}
+
+@keyframes floatCode {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@media (max-width: 600px) {
+  .invitation {
+    padding: 32px 20px;
+    border-radius: 30px;
+  }
+
+  .timer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .joke-box p {
+    font-size: 16px;
+  }
+}
