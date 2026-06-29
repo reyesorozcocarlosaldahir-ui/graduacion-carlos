@@ -1,113 +1,290 @@
-const graduationDate = new Date("July 3, 2026 15:00:00").getTime();
+(function () {
+  "use strict";
 
-const jokes = [
-  "Después de tantas desveladas, tareas y chaclisas... se logró 😮‍💨🎓",
-  "Se gradúa Carlos: oficialmente sobrevivió a la universidad.",
-  "Me dijeron que sería difícil... tenían razón. Me dijeron que no podría... ahí sí se equivocaron.",
-  "Después de tantos años, por fin podré responder: 'Sí, sí terminé la carrera'.",
-  "Gracias a Dios, al café y a los trabajos en equipo donde uno hacía todo.",
-  "Después de decir 'ya voy a dejar la carrera' como 20 veces... aquí estamos.",
-  "Gracias a todos los que preguntaron en cada reunión familiar: '¿y cuándo te gradúas?' Hoy tienen su respuesta.",
-  "Por fin llegó el día en que mi familia dejará de preguntarme si todavía sigo estudiando.",
-  "Gracias por venir a comprobar que sí terminé la universidad.",
-  "Hoy celebramos que sobreviví a la carrera y que mis papás sobrevivieron a pagarla.",
-  "Se logró la misión: salir de la universidad con ojeras, pero con estilo.",
-  "Hoy no se viene a revisar tareas, hoy se viene a celebrar.",
-  "Advertencia: Carlos ya se graduó, favor de no dejarle más tarea.",
-  "De estudiante cansado a graduado cansado, pero elegante.",
-  "Después de tantos 'mañana lo hago'... increíblemente sí se pudo.",
-  "Gracias a quienes siempre confiaron en mí. A los demás, gracias por la motivación extra.",
-  "Dicen que la mejor respuesta es el éxito. Hoy vengo a entregar la tarea.",
-  "Error 404: ganas de seguir estudiando no encontradas.",
-  "El sistema confirma: Carlos pasó a producción."
-];
+  const GRADUATION_DATE = new Date("July 3, 2026 15:00:00").getTime();
 
-const jokeText = document.getElementById("jokeText");
-let jokeIndex = 0;
+  const JOKES = [
+    "Yo entrando a la escuela: 😎 | Yo saliendo: 👴",
+    "Mi salud mental fue el verdadero proyecto final. 😭",
+    "Google y yo obtuvimos este título juntos. 🤝",
+    "Mi promedio y yo tuvimos una relación muy tóxica. 💀",
+    "Todavía escucho en mi cabeza: ‘jóvenes, para mañana investigan...’",
+    "El estrés me acompañó más que algunos compañeros. 😔",
+    "Yo no terminé la escuela. La escuela terminó conmigo. ☠️",
+    "Este logro está patrocinado por café, ansiedad y fechas límite. ☕",
+    "Mis neuronas dieron su vida por este título. 🫡",
+    "Graduado oficialmente. Responsable… seguimos investigando. 🔍",
+    "Error 404: tareas pendientes no encontradas.",
+    "Después de tantos trabajos en equipo, desarrollé poderes para detectar al que no hacía nada. 🤡",
+    "Si alguien pregunta por la maestría, se cancela la fiesta. 🚨",
+    "Mi computadora vio cosas que ningún ser humano debería ver. 💻",
+    "El verdadero examen empieza cuando me pregunten dónde trabajo. 😭"
+  ];
 
-setInterval(() => {
-  jokeIndex = (jokeIndex + 1) % jokes.length;
-  jokeText.style.opacity = 0;
+  const $ = (selector) => document.querySelector(selector);
 
-  setTimeout(() => {
-    jokeText.textContent = jokes[jokeIndex];
-    jokeText.style.opacity = 1;
-  }, 400);
-}, 3500);
+  const jokeElement = $("#jokeText");
+  let currentJokeIndex = 0;
 
-const countdown = setInterval(() => {
-  const now = new Date().getTime();
-  const distance = graduationDate - now;
+  if (jokeElement) {
+    jokeElement.textContent = JOKES[0];
 
-  if (distance <= 0) {
-    clearInterval(countdown);
-    document.querySelector(".countdown-section").innerHTML =
-      "<h3>🎉 ¡Llegó el gran día! Ahora sí, a celebrar.</h3>";
-    return;
+    setInterval(() => {
+      currentJokeIndex = (currentJokeIndex + 1) % JOKES.length;
+
+      jokeElement.style.opacity = "0";
+      jokeElement.style.transform = "translateY(8px)";
+
+      setTimeout(() => {
+        jokeElement.textContent = JOKES[currentJokeIndex];
+        jokeElement.style.opacity = "1";
+        jokeElement.style.transform = "translateY(0)";
+      }, 300);
+    }, 4300);
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+  const daysEl = $("#days");
+  const hoursEl = $("#hours");
+  const minutesEl = $("#minutes");
+  const secondsEl = $("#seconds");
+  const countdownContainer = $("#countdown");
 
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
-  document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
-  document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
-}, 1000);
+  function updateNumber(element, value) {
+    if (!element) return;
 
-// Confeti simple
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
+    const newValue = String(value);
 
-let confettiPieces = [];
+    if (element.textContent === newValue) return;
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
+    element.style.opacity = "0.55";
+    element.style.transform = "translateY(-6px) scale(1.05)";
 
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
+    setTimeout(() => {
+      element.textContent = newValue;
+      element.style.opacity = "1";
+      element.style.transform = "translateY(0) scale(1)";
+    }, 120);
+  }
 
-function createConfetti() {
-  const colors = ["#ffdf6c", "#00d4ff", "#ff4ecd", "#ffffff", "#7cffcb"];
+  function updateCountdown() {
+    const now = Date.now();
+    const distance = GRADUATION_DATE - now;
 
-  for (let i = 0; i < 120; i++) {
-    confettiPieces.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
+    if (distance <= 0) {
+      if (countdownContainer) {
+        countdownContainer.innerHTML = `
+          <div class="countdown-finished">
+            <h3>🎉 ¡Hoy es el gran día! 🎉</h3>
+            <p>Se acabaron las tareas. Empieza la fiesta.</p>
+          </div>
+        `;
+      }
+
+      clearInterval(countdownInterval);
+      launchConfettiBurst();
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    updateNumber(daysEl, days);
+    updateNumber(hoursEl, String(hours).padStart(2, "0"));
+    updateNumber(minutesEl, String(minutes).padStart(2, "0"));
+    updateNumber(secondsEl, String(seconds).padStart(2, "0"));
+  }
+
+  let countdownInterval;
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+
+  const canvas = $("#confetti-canvas");
+  let ctx;
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let confettiPieces = [];
+  let animationFrame;
+
+  const colors = [
+    "#FFD700",
+    "#D4AF37",
+    "#FFF2A8",
+    "#FFFFFF",
+    "#FF6B6B",
+    "#4ECDC4"
+  ];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  }
+
+  function createConfettiPiece(fromTop = true) {
+    return {
+      x: Math.random() * width,
+      y: fromTop ? Math.random() * height - height : height / 2,
       size: Math.random() * 8 + 4,
-      speed: Math.random() * 3 + 2,
+      speedX: (Math.random() - 0.5) * 1.5,
+      speedY: Math.random() * 2.5 + 1.4,
       color: colors[Math.floor(Math.random() * colors.length)],
-      rotation: Math.random() * 360
+      rotation: Math.random() * 360,
+      rotationSpeed: (Math.random() - 0.5) * 7,
+      opacity: Math.random() * 0.6 + 0.4
+    };
+  }
+
+  function initConfetti(count = 130) {
+    confettiPieces = [];
+
+    for (let i = 0; i < count; i++) {
+      confettiPieces.push(createConfettiPiece(true));
+    }
+  }
+
+  function drawConfetti() {
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    confettiPieces.forEach((piece) => {
+      ctx.save();
+      ctx.globalAlpha = piece.opacity;
+      ctx.translate(piece.x, piece.y);
+      ctx.rotate((piece.rotation * Math.PI) / 180);
+      ctx.fillStyle = piece.color;
+      ctx.fillRect(
+        -piece.size / 2,
+        -piece.size / 2,
+        piece.size,
+        piece.size * 0.65
+      );
+      ctx.restore();
+
+      piece.x += piece.speedX;
+      piece.y += piece.speedY;
+      piece.rotation += piece.rotationSpeed;
+
+      if (piece.y > height + 40) {
+        Object.assign(piece, createConfettiPiece(true));
+        piece.y = -40;
+      }
+
+      if (piece.x > width + 40) piece.x = -40;
+      if (piece.x < -40) piece.x = width + 40;
+    });
+
+    animationFrame = requestAnimationFrame(drawConfetti);
+  }
+
+  function launchConfettiBurst() {
+    if (!canvas || !ctx) return;
+
+    for (let i = 0; i < 90; i++) {
+      confettiPieces.push({
+        x: width / 2,
+        y: height / 2,
+        size: Math.random() * 9 + 5,
+        speedX: (Math.random() - 0.5) * 10,
+        speedY: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 10,
+        opacity: 1
+      });
+    }
+  }
+
+  if (canvas) {
+    ctx = canvas.getContext("2d");
+
+    resizeCanvas();
+    initConfetti();
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initConfetti();
+    });
+
+    drawConfetti();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrame);
+      } else {
+        drawConfetti();
+      }
     });
   }
-}
 
-function drawConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const particlesContainer = $("#particles");
 
-  confettiPieces.forEach(piece => {
-    ctx.save();
-    ctx.translate(piece.x, piece.y);
-    ctx.rotate(piece.rotation * Math.PI / 180);
-    ctx.fillStyle = piece.color;
-    ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size);
-    ctx.restore();
+  if (particlesContainer) {
+    const particleCount = window.innerWidth < 600 ? 24 : 45;
 
-    piece.y += piece.speed;
-    piece.rotation += 2;
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("div");
 
-    if (piece.y > canvas.height) {
-      piece.y = -10;
-      piece.x = Math.random() * canvas.width;
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.width = particle.style.height = Math.random() * 5 + 3 + "px";
+      particle.style.animationDelay = Math.random() * 8 + "s";
+      particle.style.animationDuration = Math.random() * 7 + 7 + "s";
+      particle.style.background = `rgba(212, 175, 55, ${Math.random() * 0.35 + 0.12})`;
+
+      particlesContainer.appendChild(particle);
     }
+  }
+
+  const revealElements = document.querySelectorAll(
+    ".graduate-box, .event-card, .meme-quote, .countdown-section, .rules-section, .dress-card, .final-message, .footer"
+  );
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
   });
 
-  requestAnimationFrame(drawConfetti);
-}
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
 
-createConfetti();
-drawConfetti();
+  revealElements.forEach((element) => observer.observe(element));
+
+  const card = $(".invitation-card");
+
+  if (card) {
+    card.addEventListener("mousemove", (event) => {
+      if (window.innerWidth < 900) return;
+
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const rotateY = ((x / rect.width) - 0.5) * 4;
+      const rotateX = ((y / rect.height) - 0.5) * -4;
+
+      card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  setTimeout(() => {
+    launchConfettiBurst();
+  }, 900);
+
+})();
